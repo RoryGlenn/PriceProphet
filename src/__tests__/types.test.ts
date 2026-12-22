@@ -1,3 +1,4 @@
+import type { UTCTimestamp } from 'lightweight-charts';
 import {
   MINUTES_PER_INTERVAL,
   TimeInterval,
@@ -50,7 +51,7 @@ describe('types', () => {
 
     it('should correctly type OhlcBar', () => {
       const validOhlcBar: OhlcBar = {
-        time: 1234567890,
+        time: 1234567890 as UTCTimestamp,
         open: 100,
         high: 110,
         low: 90,

@@ -133,8 +133,8 @@ interface RandomOhlcConfig {
 
 ### Prerequisites
 
-- **Node.js 16+**
-- **npm** or **yarn** for package management
+- **Node.js** 22 or 24 recommended. CI also checks Node 18 for compatibility.
+- **npm** for installs from the checked-in lockfile
 - **Git** for version control
 
 ### Installation
@@ -145,13 +145,16 @@ cd PriceProphet
 npm ci
 ```
 
+Vite requires a newer Node.js release than the previous build. The minimum
+for the full toolchain is 18.18. Use a supported LTS release for development.
+
 ### Development Setup
 
 ```bash
 # Start development server
 npm start
 
-# Run tests in watch mode
+# Run the test suite once
 npm test
 
 # Build for production
@@ -171,13 +174,16 @@ npm run build
 ### Available Scripts
 
 ```bash
-npm start          # Start development server
-npm test          # Run tests in watch mode
-npm run build     # Build for production
-npm run lint      # Run ESLint
-npm run lint:fix  # Fix ESLint issues
-npm run format    # Format code with Prettier
-npm run validate  # Run all checks
+npm start           # Start Vite on port 3000
+npm test            # Run Jest once
+npm run test:watch  # Watch for changes
+npm run build       # Type-check and build for production
+npm run preview     # Serve the production build locally
+npm run lint        # Run ESLint
+npm run lint:fix    # Fix ESLint issues
+npm run format      # Format code with Prettier
+npm run validate    # Type-check, lint, check formatting and run tests
+npm audit           # Check the full dependency tree
 ```
 
 ### Development Workflow
@@ -200,9 +206,9 @@ npm run validate  # Run all checks
 ### Running Tests
 
 ```bash
-npm test              # Watch mode
+npm run test:watch    # Watch mode
 npm run test:coverage # Coverage report
-npm run test:ci      # CI mode
+npm run test:ci       # CI mode
 ```
 
 ## 📁 Project Structure
@@ -254,6 +260,7 @@ src/
 
 ### Development Dependencies
 
+- **Vite** builds and serves the React app.
 - **Jest**: Testing framework
 - **React Testing Library**: Component testing
 - **ESLint**: Code linting
@@ -264,6 +271,10 @@ src/
 ## 🚀 Deployment
 
 ### Build Process
+
+Vite reads the GitHub Pages path from `homepage` in `package.json`.
+This project writes the site to `build/`. Run `npm run preview` after building and
+open the printed URL under `/PriceProphet/` to check the site locally.
 
 1. Run validation: `npm run validate`
 2. Build app: `npm run build`

@@ -26,7 +26,10 @@ describe('theme', () => {
 
   describe('components', () => {
     it('should have correct button configuration', () => {
-      expect(theme.components?.MuiButton?.styleOverrides?.root?.textTransform).toBe('none');
+      expect(theme.components?.MuiButton?.styleOverrides?.root).toHaveProperty(
+        'textTransform',
+        'none'
+      );
     });
   });
 });

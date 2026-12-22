@@ -119,7 +119,7 @@ const colors: ThemeColors = {
  *
  * @constant {ButtonStylesType} buttonStyles
  */
-export const buttonStyles: ButtonStylesType = {
+export const buttonStyles = {
   primary: {
     background: `linear-gradient(45deg, ${colors.primary} 30%, ${colors.secondary} 90%)`,
     boxShadow: `0 3px 16px ${colors.primary}4D`,
@@ -144,7 +144,7 @@ export const buttonStyles: ButtonStylesType = {
       backgroundColor: `${colors.primary}1A`,
     },
   },
-};
+} satisfies ButtonStylesType;
 
 /**
  * Common layout style configurations.
@@ -161,7 +161,7 @@ export const buttonStyles: ButtonStylesType = {
  *
  * @constant {LayoutStylesType} layoutStyles
  */
-export const layoutStyles: LayoutStylesType = {
+export const layoutStyles = {
   flexCenter: {
     display: 'flex',
     justifyContent: 'center',
@@ -201,7 +201,7 @@ export const layoutStyles: LayoutStylesType = {
       maskComposite: 'exclude',
     },
   },
-};
+} satisfies LayoutStylesType;
 
 /**
  * Material-UI theme configuration.
