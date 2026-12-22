@@ -98,6 +98,16 @@ describe('userInfoService', () => {
       );
     });
 
+    it('uses one timestamp for both visit fields on a new profile', () => {
+      const createdAt = '2024-01-01T00:00:00.123Z';
+      jest.spyOn(Date.prototype, 'toISOString').mockReturnValueOnce(createdAt);
+
+      const { systemInfo } = userInfoService.initializeUser();
+
+      expect(systemInfo.firstVisit).toBe(createdAt);
+      expect(systemInfo.lastVisit).toBe(createdAt);
+    });
+
     it('should return existing profile and update lastVisit if profile exists', () => {
       const existingProfile: UserProfile = {
         userId: 'existing-uuid',

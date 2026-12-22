@@ -172,16 +172,7 @@ export const userInfoService = {
     // Default userId if generation fails
     const userId = v4() || 'default-user-' + Date.now();
 
-    const systemInfo = {
-      firstVisit: new Date().toISOString(),
-      lastVisit: new Date().toISOString(),
-      hostname: window.location.hostname,
-      userAgent: navigator.userAgent,
-      platform: navigator.platform,
-      language: navigator.language,
-      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-      screenResolution: `${window.screen.width}x${window.screen.height}`,
-    };
+    const systemInfo = collectSystemInfo();
 
     // Create new profile
     const newProfile: UserProfile = {
