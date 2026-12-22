@@ -142,11 +142,8 @@ interface RandomOhlcConfig {
 ```bash
 git clone https://github.com/RoryGlenn/PriceProphet.git
 cd PriceProphet
-npm ci --legacy-peer-deps
+npm ci
 ```
-
-The current lockfile combines Jest 27 and ts-jest 29. The install command
-uses npm’s legacy peer resolution for that existing mismatch.
 
 ### Development Setup
 

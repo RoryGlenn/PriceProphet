@@ -28,7 +28,7 @@
     "@testing-library/dom": "10.4.0",
     "@testing-library/jest-dom": "6.6.3",
     "@testing-library/react": "16.1.0",
-    "@types/jest": "29.5.14",
+    "@types/jest": "27.5.2",
     "@types/luxon": "3.4.2",
     "@typescript-eslint/eslint-plugin": "^5.62.0",
     "@typescript-eslint/parser": "^5.62.0",
@@ -42,7 +42,7 @@
     "lint-staged": "15.3.0",
     "prettier": "^3.1.1",
     "punycode": "2.3.1",
-    "ts-jest": "29.2.5",
+    "ts-jest": "27.1.5",
     "typedoc": "^0.25.7"
   },
   "scripts": {
