@@ -7,14 +7,11 @@
 [![Material-UI](https://img.shields.io/badge/Material--UI-0081CB?style=for-the-badge&logo=material-ui&logoColor=white)](https://mui.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
-A modern stock price prediction game built with React and TypeScript. Test your market intuition by analyzing historical price data and predicting future movements.
+A React and TypeScript game that generates simulated price charts. Choose a time horizon, make a prediction and see how you did.
 
-[Getting Started](#getting-started) •
-[Features](#features) •
-[How It Works](#how-it-works) •
-[Development](#development) •
-[Testing](#testing) •
-[Contributing](#contributing)
+**[Play Price Prophet](https://roryglenn.github.io/PriceProphet/)**
+
+[Getting Started](#-getting-started) · [Features](#-features) · [How It Works](#-technical-implementation) · [Development](#-development) · [Testing](#-testing) · [Contributing](#-contributing)
 
 ---
 
@@ -31,8 +28,8 @@ Price Prophet is an interactive financial game that challenges users to predict 
 - Three difficulty levels with increasing prediction horizons
 - Interactive candlestick charts with technical analysis tools
 - Performance tracking and statistics
-- Global leaderboard system
-- Cross-device progress persistence
+- Leaderboard stored in the current browser
+- Game history saved in local storage
 
 ## ✨ Features
 
@@ -71,9 +68,7 @@ Price Prophet is an interactive financial game that challenges users to predict 
 
 - **Scoring System**
   - Points based on prediction accuracy
-  - Streak bonuses for consecutive correct predictions
-  - Difficulty multipliers
-  - Global ranking system
+  - Local leaderboard
 
 ### 🔄 Game Flow
 
@@ -83,7 +78,7 @@ Price Prophet is an interactive financial game that challenges users to predict 
    - Game state initialization
 
 2. **Prediction Phase**
-   - Historical data analysis
+   - Review the simulated price history
    - Multiple timeframe review
    - Price selection from options
 
@@ -95,8 +90,8 @@ Price Prophet is an interactive financial game that challenges users to predict 
 4. **Results Phase**
    - Final score calculation
    - Performance statistics
-   - Historical comparison
-   - Global ranking update
+   - Comparison with the simulated closing price
+   - Local leaderboard update
 
 ## 🔍 Technical Implementation
 
@@ -147,8 +142,11 @@ interface RandomOhlcConfig {
 ```bash
 git clone https://github.com/RoryGlenn/PriceProphet.git
 cd PriceProphet
-npm install  # or yarn install
+npm ci --legacy-peer-deps
 ```
+
+The current lockfile combines Jest 27 and ts-jest 29. The install command
+uses npm’s legacy peer resolution for that existing mismatch.
 
 ### Development Setup
 
